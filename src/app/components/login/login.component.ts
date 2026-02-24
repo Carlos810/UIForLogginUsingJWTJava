@@ -7,6 +7,7 @@ import { AuthResponse } from '../../model/auth-response';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
@@ -24,6 +25,7 @@ export class LoginComponent {
   constructor() { } 
 
   onSubmit(): void {
+    console.log("credenciales : "+JSON.stringify(this.credentials))
   this.authService.login(this.credentials.user, this.credentials.password)
     .subscribe({
       next:(response:AuthResponse)=>{
