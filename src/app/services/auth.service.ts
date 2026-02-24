@@ -42,7 +42,7 @@ export class AuthService {
 
   logout():void {
     localStorage.removeItem(this.TOKEN_KEY);
-    //localStorage.removeItem('user_id');
+    localStorage.removeItem('user_id');
   }
 
 }

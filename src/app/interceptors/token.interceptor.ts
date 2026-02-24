@@ -1,11 +1,12 @@
-import { HttpInterceptorFn, HttpRequest, HttpHandlerFn } from "@angular/common/http"
-import{ Inject} from '@angular/core'
+import { HttpInterceptorFn, HttpRequest, HttpHandlerFn, HttpEvent } from "@angular/common/http"
+import { inject } from '@angular/core'
+import { Observable } from 'rxjs';
 import {AuthService} from '../services/auth.service';
 
 export const tokenInterceptor: HttpInterceptorFn = 
     (req:HttpRequest<unknown>,next:HttpHandlerFn):Observable<HttpEvent<unknown>> => {
 
-    const authService : AuthService = Inject(AuthService);
+    const authService : AuthService = inject(AuthService);
     const token: string|null = authService.getToken();
 
     if(token) {
