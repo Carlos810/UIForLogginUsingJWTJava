@@ -1,1 +1,36 @@
-<p>login works!</p>
+<div class="container-flujo login-container">
+    <div class="row justify-content-center align-items-center h-100">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+            <div class="card shadow-lg p4 p-md-5 rounded-3 border-0">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4 fw-bold text-primary">
+                        <i class="bi bi-block-fill me-2"></i>Inisiar Sesión
+                    </h2>
+                    <form (ngSubmit)="onSubmit()">
+                        <!-- campo usuaio -->
+                        <label for="usuario" class="form-label"></label>
+                        <input type="text" class="form-control" id="usuario" name="usuario"
+                        [(ngModel)]="credentials.user"
+                        required
+                        placeholder="Ej. juan perez"
+                        >
+                        <!-- campo contrasenia -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" name="password"
+                            [(ngModel)]="credentials.password" 
+                            required 
+                            placeholder="********" >
+                        </div>
+                        <!-- boton envio -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                Entrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

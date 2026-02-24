@@ -1,8 +1,20 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection 
+  //,provideBrowserGlobalErrorListeners 
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
-
 import { routes } from './app.routes';
+import{ provideHttpClient, withFetch,withInterceptors} from '@angular/common/http'
+import { tokenInterceptor } from './interceptors/token.interceptor';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes)]
+  providers: [
+    //provideBrowserGlobalErrorListeners(),
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideHttpClient(
+      withInterceptors([tokenInterceptor]),
+      withFetch() //Agregado para usar la API de fetch, resolviendo la advertencia NG02801
+    ),
+    provideRouter(routes)
+
+    ]
 };

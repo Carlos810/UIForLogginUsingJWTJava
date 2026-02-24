@@ -1,0 +1,21 @@
+
+/*hace que ocupe toda la altura de la pantalla del navegador (viewport height)
+*/
+.login-container { 
+  height: 100vh;
+  background-color: #f4f6f9;
+  margin:0;
+}
+/*el h-100 en el HTML depende de su padre tenga altura definida
+* como .login-container tiene 100vh, esto funcionará
+*/
+
+/*asegurar tarjeta no sea demasiado pequeña en pantallasgrandes
+*/
+.card{
+    min-width: 350px;
+}
+/* estilo para icono y titulo si deseas un color primario mas suave */
+.card-title{
+    color:#007bff
+}
